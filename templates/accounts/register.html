@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% load crispy_forms_tags %}{% block title %}Register | Farm Fresh{% endblock %}
+{% block content %}<div class="container section"><div class="row justify-content-center"><div class="col-md-7"><div class="card p-4 border-0 shadow-sm"><h2>Create Your Account</h2><form method="post">{% csrf_token %}{{ form|crispy }}<button class="btn btn-success w-100">Register</button></form></div></div></div></div>{% endblock %}

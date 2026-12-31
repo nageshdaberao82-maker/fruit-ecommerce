@@ -1,0 +1,53 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install Django dependencies",
+			"type": "shell",
+			"command": "& 'd:\\colleges\\Engg\\4thsem\\web\\pravin_\\.venv\\Scripts\\python.exe' -m pip install django pillow django-crispy-forms crispy-bootstrap5 django-environ razorpay",
+			"isBackground": false
+		},
+		{
+			"label": "Scaffold Django project and apps",
+			"type": "shell",
+			"command": "Set-Location 'D:\\colleges\\Engg\\4thsem\\web\\pravin_'; & '.\\.venv\\Scripts\\python.exe' -m django startproject farm_fresh .; & '.\\.venv\\Scripts\\python.exe' -m django startapp core; & '.\\.venv\\Scripts\\python.exe' -m django startapp accounts; & '.\\.venv\\Scripts\\python.exe' -m django startapp products; & '.\\.venv\\Scripts\\python.exe' -m django startapp cart; & '.\\.venv\\Scripts\\python.exe' -m django startapp orders; & '.\\.venv\\Scripts\\python.exe' -m django startapp payments; & '.\\.venv\\Scripts\\python.exe' -m django startapp dashboard; & '.\\.venv\\Scripts\\python.exe' -m django startapp contact",
+			"isBackground": false
+		},
+		{
+			"label": "Generate migrations",
+			"type": "shell",
+			"command": "Set-Location 'D:\\colleges\\Engg\\4thsem\\web\\pravin_'; & '.\\.venv\\Scripts\\python.exe' manage.py makemigrations",
+			"isBackground": false
+		},
+		{
+			"label": "Generate and apply migrations",
+			"type": "shell",
+			"command": "Set-Location 'D:\\colleges\\Engg\\4thsem\\web\\pravin_'; & '.\\.venv\\Scripts\\python.exe' manage.py makemigrations; & '.\\.venv\\Scripts\\python.exe' manage.py migrate",
+			"isBackground": false
+		},
+		{
+			"label": "Seed and validate application",
+			"type": "shell",
+			"command": "Set-Location 'D:\\colleges\\Engg\\4thsem\\web\\pravin_'; & '.\\.venv\\Scripts\\python.exe' manage.py seed_farm; & '.\\.venv\\Scripts\\python.exe' manage.py check; & '.\\.venv\\Scripts\\python.exe' manage.py test",
+			"isBackground": false
+		},
+		{
+			"label": "Run Django checks and tests",
+			"type": "shell",
+			"command": "Set-Location 'D:\\colleges\\Engg\\4thsem\\web\\pravin_'; & '.\\.venv\\Scripts\\python.exe' manage.py check; & '.\\.venv\\Scripts\\python.exe' manage.py test",
+			"isBackground": false
+		},
+		{
+			"label": "Start Farm Fresh development server",
+			"type": "shell",
+			"command": "Set-Location 'D:\\colleges\\Engg\\4thsem\\web\\pravin_'; & '.\\.venv\\Scripts\\python.exe' manage.py runserver 127.0.0.1:8000",
+			"isBackground": true
+		},
+		{
+			"label": "Verify homepage HTTP response",
+			"type": "shell",
+			"command": "$response = Invoke-WebRequest -Uri 'http://127.0.0.1:8000/' -UseBasicParsing; Write-Output \"Status: $($response.StatusCode)\"; Write-Output \"Title found: $($response.Content.Contains('Fresh From Our Farm'))\"",
+			"isBackground": false
+		}
+	]
+}

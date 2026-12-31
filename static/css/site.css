@@ -1,0 +1,22 @@
+:root { --green:#1f7a45; --dark:#173b2b; --cream:#f7f8ef; --orange:#ef9a35; }
+body { font-family: "Segoe UI", Arial, sans-serif; color:#26352d; background:#fff; }
+.navbar .nav-link { font-weight:600; color:#33483b!important; }
+.hero { min-height:560px; background:linear-gradient(90deg,rgba(20,73,45,.92),rgba(20,73,45,.25)), url("https://images.unsplash.com/photo-1619566636858-adf3ef4640b1?auto=format&fit=crop&w=1600&q=85") center/cover; color:white; display:flex; align-items:center; }
+.hero h1 { font-size:clamp(2.5rem,6vw,5rem); line-height:1.02; max-width:750px; }
+.section { padding:75px 0; }
+.section-title { color:var(--dark); font-weight:800; }
+.product-card { border:0; border-radius:18px; overflow:hidden; box-shadow:0 8px 28px rgba(27,72,48,.09); transition:.25s; height:100%; }
+.product-card:hover { transform:translateY(-7px); box-shadow:0 16px 35px rgba(27,72,48,.15); }
+.product-card img, .product-detail-img { width:100%; height:230px; object-fit:cover; }
+.product-detail-img { height:480px; border-radius:18px; }
+.price { color:var(--green); font-weight:800; }
+.old-price { text-decoration:line-through; color:#8a948d; }
+.badge-fresh { background:#eaf6ee; color:var(--green); }
+.feature-icon { width:64px;height:64px;border-radius:50%;background:#edf7f0;color:var(--green);display:grid;place-items:center;font-size:1.6rem;margin-bottom:12px; }
+.footer { background:#10281d; color:#dce9df; }.footer a{display:block;color:#dce9df;text-decoration:none;margin:.4rem 0}.footer h6{color:white}
+.whatsapp-float { position:fixed; right:22px; bottom:22px; z-index:1000; width:58px;height:58px;border-radius:50%;background:#25d366;color:white!important;display:grid;place-items:center;font-size:2rem;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25); }
+.cart-count { position:absolute; top:-8px; right:-8px; background:#ef6c35;color:white;border-radius:50%;min-width:20px;height:20px;font-size:.75rem;display:grid;place-items:center; }
+.language-form { width:65px; }.form-control,.form-select{border-radius:10px}.btn{border-radius:10px}
+.category-card { height:180px;border-radius:16px;position:relative;overflow:hidden;background:#edf5ef;display:grid;place-items:center;text-decoration:none;color:var(--dark);font-weight:800;font-size:1.1rem }
+.category-card i { display:block;font-size:2.2rem;color:var(--green); }
+@media(max-width:768px){.hero{min-height:480px}.product-detail-img{height:330px}.section{padding:48px 0}.navbar-collapse{padding:12px 0}}

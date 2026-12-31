@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Secure Payment | Farm Fresh{% endblock %}
+{% block content %}<div class="container section text-center"><h1 class="section-title">Complete Secure Payment</h1><p>Order total: <strong>₹{{ order.total }}</strong></p><button id="rzp-button" class="btn btn-success btn-lg">Pay with Razorpay</button><form id="payment-form" action="{% url 'payments:verify' %}" method="post">{% csrf_token %}<input type="hidden" name="razorpay_order_id"><input type="hidden" name="razorpay_payment_id"><input type="hidden" name="razorpay_signature"></form></div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script><script>
+document.getElementById('rzp-button').onclick=function(){
+var options={key:'{{ key_id }}',amount:'{{ razorpay_amount }}',currency:'INR',name:'Farm Fresh Agriculture',description:'Order {{ order.order_id }}',order_id:'{{ payment.razorpay_order_id }}',handler:function(response){var f=document.getElementById('payment-form');f.elements.razorpay_order_id.value=response.razorpay_order_id;f.elements.razorpay_payment_id.value=response.razorpay_payment_id;f.elements.razorpay_signature.value=response.razorpay_signature;f.submit();},prefill:{name:'{{ order.full_name|escapejs }}',email:'{{ order.email|escapejs }}',contact:'{{ order.mobile|escapejs }}'},theme:{color:'#1f7a45'}};
+new Razorpay(options).open();};
+</script>{% endblock %}

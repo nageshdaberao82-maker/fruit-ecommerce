@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Shop Fresh Fruits | Farm Fresh{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1 class="section-title mb-4">Shop Fresh Fruits</h1>
+  <form class="row g-2 mb-4" method="get">
+    <div class="col-md-3"><input class="form-control" name="q" value="{{ request.GET.q }}" placeholder="Search fruits"></div>
+    <div class="col-md-2"><select class="form-select" name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.slug }}" {% if request.GET.category == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-1"><input class="form-control" name="min" value="{{ request.GET.min }}" placeholder="Min"></div>
+    <div class="col-md-1"><input class="form-control" name="max" value="{{ request.GET.max }}" placeholder="Max"></div>
+    <div class="col-md-2"><select class="form-select" name="sort"><option value="">Sort</option><option value="price_low">Price: Low</option><option value="price_high">Price: High</option><option value="newest">Newest</option><option value="featured">Featured</option></select></div>
+    <div class="col-md-2"><button class="btn btn-success w-100">Apply</button></div>
+  </form>
+  <div class="row g-4">{% for product in page %}<div class="col-sm-6 col-md-4 col-lg-3">{% include 'products/_card.html' %}</div>{% empty %}<p>No products match your search.</p>{% endfor %}</div>
+  {% if page.paginator.num_pages > 1 %}<nav class="mt-5"><ul class="pagination justify-content-center">{% if page.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}">Previous</a></li>{% endif %}<li class="page-item active"><span class="page-link">{{ page.number }}</span></li>{% if page.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}">Next</a></li>{% endif %}</ul></nav>{% endif %}
+</div>
+{% endblock %}

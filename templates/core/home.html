@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Farm Fresh Agriculture | Fresh Fruits{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <span class="badge badge-fresh mb-3 px-3 py-2">100% Naturally Fresh</span>
+    <h1 class="fw-bold">Fresh From Our Farm To Your Home.</h1>
+    <p class="lead mt-3 mb-4">Enjoy naturally fresh and quality fruits directly from our farm.</p>
+    <a class="btn btn-warning btn-lg me-2" href="{% url 'products:shop' %}">Shop Now</a>
+    <a class="btn btn-light btn-lg" href="{% url 'products:shop' %}">Explore Products</a>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4"><div><small class="text-success fw-bold">FARM PICKS</small><h2 class="section-title">Featured Fruits</h2></div><a class="btn btn-outline-success" href="{% url 'products:shop' %}">View All</a></div>
+    <div class="row g-4">
+      {% for product in featured %}
+      <div class="col-sm-6 col-md-4 col-lg-3">{% include 'products/_card.html' %}</div>
+      {% empty %}
+      <p class="text-muted">Featured products will appear here once added.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section bg-light">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Why Choose Us</h2>
+    <div class="row g-4 text-center">
+      <div class="col-md-3"><div class="feature-icon mx-auto"><i class="bi bi-tree"></i></div><h5>Farm Fresh</h5><p>Direct from trusted growers.</p></div>
+      <div class="col-md-3"><div class="feature-icon mx-auto"><i class="bi bi-shield-check"></i></div><h5>Quality Checked</h5><p>Carefully selected produce.</p></div>
+      <div class="col-md-3"><div class="feature-icon mx-auto"><i class="bi bi-truck"></i></div><h5>Fast Delivery</h5><p>Freshness delivered promptly.</p></div>
+      <div class="col-md-3"><div class="feature-icon mx-auto"><i class="bi bi-heart"></i></div><h5>Freshness Guarantee</h5><p>We care about every order.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6"><img class="img-fluid rounded-4" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=85" alt="Our farm" loading="lazy"></div>
+      <div class="col-lg-6"><small class="text-success fw-bold">OUR FARM</small><h2 class="section-title">Grown with care, delivered with trust.</h2><p class="lead text-muted">We work closely with farming partners to bring seasonal, naturally fresh fruits closer to families.</p><a class="btn btn-success" href="{% url 'core:about' %}">Learn About Us</a></div>
+    </div>
+  </div>
+</section>
+<section class="section bg-light"><div class="container"><h2 class="section-title text-center mb-4">What Our Customers Say</h2><div class="row g-4"><div class="col-md-4"><blockquote class="bg-white p-4 rounded-4 shadow-sm">“The fruit arrived fresh and beautifully packed.”</blockquote></div><div class="col-md-4"><blockquote class="bg-white p-4 rounded-4 shadow-sm">“Excellent quality and easy ordering experience.”</blockquote></div><div class="col-md-4"><blockquote class="bg-white p-4 rounded-4 shadow-sm">“My family loves the seasonal farm selection.”</blockquote></div></div></div></section>
+{% endblock %}
