@@ -4,3 +4,5 @@ django-crispy-forms>=2.7
 crispy-bootstrap5>=2026.9
 django-environ>=0.14
 razorpay>=2.0.2
+gunicorn>=23.0
+whitenoise>=6.9
